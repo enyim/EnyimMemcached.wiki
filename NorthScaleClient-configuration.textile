@@ -12,23 +12,21 @@ This is a full configuration file:
     <section name="northscale" type="NorthScale.Store.Configuration.NorthScaleClientSection, Enyim.Caching" />
   </configSections>
 	
-  <northscale transcoder="fully qualified type name" nodeLocator="fully qualified type name" keyTransformer="fully qualified type name">
+  <northscale>
     <servers bucket="bucket name" userName="string" password="string">
       <add uri="pool url" />
       <add uri="pool url" />
     </servers>
     <socketPool minPoolSize="integer" maxPoolSize="integer" connectionTimeout="timespan" />
-  </northscale>
+    <locator type="fully qualified type name" factory="fully qualified type name" />
+    <transcoder type="fully qualified type name" factory="fully qualified type name" />
+    <keyTransformer type="fully qualified type name" factory="fully qualified type name" />  </northscale>
 </configuration>
 </code></pre>
 
 h4. northscale
 
-This section is used as default, if no other config is provided to the client. It accepts the same attributes as the default MemcachedClient:
-
-* @transcoder@ <i>(optional)</i>: Used to serialize stored/retrieved objects. Must be the fully qualified name of a Type implementing @ITranscoder@
-* @nodeLocator@ <i>(optional)</i>: Used to map objects to servers in the pool. Must be the fully qualified name of a Type implementing @IMemcachedNodeLocator@.
-* @keyTransformer@ <i>(optional)</i>: Used to normalize/validate the item keys before sending them to the server. Must be the fully qualified name of a Type implementing @IMemcachedKeyTransformer@.
+This section is used as default, if no other config is provided to the client.
 
 h4. northscale/servers
 
@@ -41,12 +39,38 @@ h4. northscale/socketPool
 
 Same as the MemcachedClient's socketPool configuration: defines how the client should handle the connections to the Memcached servers.
 
-
 * @minPoolSize@ _(optional)_: The minimum number of connections opened to each Memcached server.
 * @maxPoolSize@ _(optional)_: The maximum number of connections that can be opened to each Memcached server.
 * @connectionTimeout@ _(optional)_: The amount of time the client is waiting to a) eastablish a connection to the memcached server, b) get a free connection from the pool. If it times out the operation will fail.
 
 You mostly need to pay attention to the @servers@ element and specify the bucket name and the urls. The other values have sane defaults.
+
+h4. northscale/locator
+
+Used to map objects to servers in the pool. Either @type@ or @factory@ must be provided (@factory@ takes precedence if both are specified).
+
+* @type@ must be the fully qualified name of a Type implementing @IMemcachedNodeLocator@
+* @factory@ must be the fully qualified name of a Type implementing @IProviderFactory<IMemcachedNodeLocator>@
+
+See also [[IProviderFactory]].
+
+h4. northscale/keyTransformer
+
+ Used to normalize/validate the item keys before sending them to the server. Either @type@ or @factory@ must be provided (@factory@ takes precedence if both are specified).
+
+* @type@ must be the fully qualified name of a Type implementing @IMemcachedKeyTransformer@
+* @factory@ must be the fully qualified name of a Type implementing @IProviderFactory<IMemcachedKeyTransformer>@
+
+See also [[IProviderFactory]].
+
+h4. northscale/transcoder
+
+Used to serialize stored/retrieved objects. Either @type@ or @factory@ must be provided (@factory@ takes precedence if both are specified).
+
+* @type@ must be the fully qualified name of a Type implementing @ITranscoder@
+* @factory@ must be the fully qualified name of a Type implementing @IProviderFactory<ITranscoder>@
+
+See also [[IProviderFactory]].
 
 h3. INorthScaleClientConfiguration
 
