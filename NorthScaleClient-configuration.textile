@@ -26,9 +26,9 @@ This is a full configuration file:
 
 h4. northscale
 
-This section is used as default, if no other config is provided to the client.
+This section is used as default, if no other config is provided to the client. All elements are optional except where specified.
 
-h4. northscale/servers
+h4. northscale/servers (required)
 
 This element is used to specify the pool urls which will provide the configuration data. Define as many servers as possible to have fallback urls in case some of them stops working. Urls are usually in the form @http://HOST:8080/pools/default@ but you should copy them from the NorthScale console. 
 
