@@ -24,9 +24,11 @@ This is a full configuration file:
 </configuration>
 </code></pre>
 
+All elements are optional except where specified.
+
 h4. northscale
 
-This section is used as default, if no other config is provided to the client. All elements are optional except where specified.
+This section is used as default, if no other config is provided to the client.
 
 h4. northscale/servers (required)
 
