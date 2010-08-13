@@ -1,0 +1,54 @@
+The Enyim.Caching.Memcached.VBucketNodeLocator implements the "vbucket consistent hashing":http://dustin.github.com/2010/06/29/memcached-vbuckets.html and is compatible with "libvbucket":http://github.com/northscale/libvbucket. (see Known Issues)
+
+h3. Configuration
+
+<pre><code>  <memcached>
+    ...
+    <locator factory="Enyim.Caching.Memcached.VBucketNodeLocatorFactory" hashAlgorithm="hash algorithm name" />
+      <data>vbucket list</data>
+    </locator>
+  </memcached>
+</code></pre>
+
+Please note, this locator is created by its factory, you cannot define it by type name.
+
+h4. hashAlgorithm
+
+The following hashes are supported:
+* default - this is libhashkit's default of one_at_a_time
+* md5
+* crc - this is CRC32, a good general purpose hash for short strings
+* fnv1_64
+* fnv1a_64
+* fnv1_32
+* fnv1a_32
+* hsieh
+* murmur
+* jenkins
+
+h4. data
+
+This should contain the vBucketMap which is an @int[][]@ in JSON format. The number of entries must be a power of two.
+
+h3. Example:
+
+
+<pre><code>  <memcached>
+    ...
+    <locator factory="Enyim.Caching.Memcached.VBucketNodeLocatorFactory" hashAlgorithm="crc" />
+      <data>
+        [
+          [0, 1, 2],
+          [1, 2, 0],
+          [2, 1, -1],
+          [1, 2, 0]
+        ]
+      </data>
+    </locator>
+  </memcached>
+</code></pre>
+
+h3. Known issues
+
+* hsieh is not implemented yet
+* The FNV64 & FNV64a is not compatible with libmemcached's fnv implementation (https://bugs.launchpad.net/libmemcached/+bug/604176)
