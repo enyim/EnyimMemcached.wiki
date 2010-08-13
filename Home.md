@@ -5,8 +5,8 @@
 If you are using the generic memcached (or derivative) server, your best option is the `Enyim.Caching.MemcachedClient` class. Download the latest Enyim.Memcached.version.zip and reference the `log4net.dll` & `Enyim.Caching.dll` assemblies.
 
 See also:
-* [[MecachedClient Usage]]
-* [[MemcachedClient Configuration]]
+- [[MecachedClient Usage]]
+- [[MemcachedClient Configuration]]
 
 ### NorthScale specific client
 
@@ -15,5 +15,5 @@ If you're using either the [NorthScale Memcahed Server(http://northscale.com) or
 Download the latest NorthScale.Store.version.zip and reference the `log4net.dll`, `Enyim.Caching.dll` & `NorthScale.Store.dll` assemblies.
 
 See also:
-* [[NorthScaleClient Usage]]
-* [[NorthScaleClient configuration]]
+- [[NorthScaleClient Usage]]
+- [[NorthScaleClient configuration]]
