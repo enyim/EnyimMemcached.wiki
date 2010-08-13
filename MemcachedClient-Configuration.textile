@@ -11,47 +11,48 @@ This is a full configuration file:
 <pre><code><?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <configSections>
-    <section name="northscale" type="NorthScale.Store.Configuration.NorthScaleClientSection, NorthScale.Store" />
+    <sectionGroup name="enyim.com">
+      <section name="memcached" type="Enyim.Caching.Configuration.MemcachedClientSection, Enyim.Caching" />
+    </sectionGroup>
   </configSections>
 	
-  <northscale transcoder="fully qualified type name" nodeLocator="fully qualified type name" keyTransformer="fully qualified type name">
-    <servers bucket="bucket name" userName="string" password="string">
-      <add uri="pool url" />
-      <add uri="pool url" />
-    </servers>
-    <socketPool minPoolSize="integer" maxPoolSize="integer" connectionTimeout="timespan" />
-  </northscale>
+  <enyim.com>
+    <memcached protocol="Binary or Text" transcoder="fully qualified type name" nodeLocator="fully qualified type name" keyTransformer="fully qualified type name">
+      <servers>
+        <!-- make sure you use the same ordering of nodes in every configuration you have -->
+        <add address="ip address" port="port number" />
+        <add address="ip address" port="port number" />
+      </servers>
+      <socketPool minPoolSize="integer" maxPoolSize="integer" connectionTimeout="timespan" deadTimeout="timespan" />
+    </memcached>
+  </enyim.com>
 </configuration>
 </code></pre>
 
-h4. northscale
+h4. enyim.com/memcached
 
-This section is used as default, if no other config is provided to the client. It accepts the same attributes as the default MemcachedClient:
+This section is used as default, if no other config is provided to the client.
 
+* @protocol@ <i>(optional)</i>: Specify which protocol the client should use to communicate with the server. Binary is much faster than text, but supported only by Memcached 1.3+ (1.4 is recommended)
 * @transcoder@ <i>(optional)</i>: Used to serialize stored/retrieved objects. Must be the fully qualified name of a Type implementing @ITranscoder@
 * @nodeLocator@ <i>(optional)</i>: Used to map objects to servers in the pool. Must be the fully qualified name of a Type implementing @IMemcachedNodeLocator@.
 * @keyTransformer@ <i>(optional)</i>: Used to normalize/validate the item keys before sending them to the server. Must be the fully qualified name of a Type implementing @IMemcachedKeyTransformer@.
 
-h4. northscale/servers
+h4. memcached/servers
 
-This element is used to specify the pool urls which will provide the configuration data. Define as many servers as possible to have fallback urls in case some of them stops working. Urls are usually in the form @http://HOST:8080/pools/default@ but you should copy them from the NorthScale console. 
+Add each of your memcached server's IP and port here. Make sure you use the same order in every configuration (i.e. web server) you have in the application, otherwise the consistent hashing algorithm may assign items to nodes differently. Host names are not supported yet.
 
-* @bucketName@: Specify which bucket this configuration should use. If not specified the client will use the @default@ bucket.
-* @userName@/@password@: If the NorthScale cluster is secured you need to specify the cluster's user name and password here. Note: it is not recommended to store plain text passwords in configuration files, you should "always encrypt them":http://msdn.microsoft.com/en-us/library/ms998283(v=MSDN.10).aspx.
+h4. memcached/socketPool
 
-h4. northscale/socketPool
-
-Same as the MemcachedClient's socketPool configuration: defines how the client should handle the connections to the Memcached servers.
-
+Defines how the client should handle the connections to the Memcached servers.
 
 * @minPoolSize@ _(optional)_: The minimum number of connections opened to each Memcached server.
 * @maxPoolSize@ _(optional)_: The maximum number of connections that can be opened to each Memcached server.
-* @connectionTimeout@ _(optional)_: The amount of time the client is waiting to a) eastablish a connection to the memcached server, b) get a free connection from the pool. If it times out the operation will fail.
+* @connectionTimeout@ _(optional)_: The amount of time the client is waiting to a) eastablish a connection to the memcached server, b) get a free connection from the pool. If it times out the operation will fail and the node will be marked as unresponsive.
+* @deadTimeout@ _(optional)_: The amount of time the client is waiting to check the state of an unresponsive node.
 
-You mostly need to pay attention to the @servers@ element and specify the bucket name and the urls. The other values have sane defaults.
-
-h3. INorthScaleClientConfiguration
+h3. IMemcachedClientConfiguration
 
 You should implement this interface if you want to provide your own configuration mechanisms (for example, reading the config from the database), or you just need more flexibility.
 
-There is a default implementation included: @NorthScale.Store.Configuration.NorthScaleClientConfiguration@. Its properties correspond with the attributes above. 
+There is a default implementation included: @Enyim.Caching.Configuration.MemcachedClientConfiguration@. Its properties correspond with the attributes above. 
