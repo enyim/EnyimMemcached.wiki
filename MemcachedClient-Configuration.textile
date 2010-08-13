@@ -32,13 +32,15 @@ This is a full configuration file:
 </configuration>
 </code></pre>
 
+All elements are optional except where specified.
+
 h4. enyim.com/memcached
 
 This section is used as default, if no other config is provided to the client.
 
 * @protocol@ <i>(optional)</i>: Specify which protocol the client should use to communicate with the server. Binary is much faster than text, but supported only by Memcached 1.3+ (1.4 is recommended)
 
-h4. memcached/servers
+h4. memcached/servers (required)
 
 Add each of your memcached server's IP and port here. Make sure you use the same order in every configuration (i.e. web server) you have in the application, otherwise the consistent hashing algorithm may assign items to nodes differently. Host names are not supported yet.
 
