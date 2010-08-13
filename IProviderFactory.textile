@@ -9,7 +9,7 @@ The generic IProviderFactory<T> interface provides custom initialization for typ
 
 The Initialize's parameters argument is filled from the configuration file the following way:
 
-<pre><code><locator factory="FactoryType" arg="value1" arg2="value2">\
+<pre><code><locator factory="FactoryType" arg="value1" arg2="value2">
   <data>some provider specific data</data>
 </locator>
 </code></pre>
