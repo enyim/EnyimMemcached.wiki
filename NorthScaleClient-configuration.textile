@@ -6,8 +6,7 @@ h3. App.config
 
 This is a full configuration file:
 
-<pre><code>
-<?xml version="1.0" encoding="utf-8" ?>
+<pre><code><?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <configSections>
     <section name="northscale" type="NorthScale.Store.Configuration.NorthScaleClientSection, NorthScale.Store" />
