@@ -17,8 +17,8 @@ This is a full configuration file:
       <add uri="pool url" />
       <add uri="pool url" />
     </servers>
-  <socketPool minPoolSize="integer" maxPoolSize="integer" connectionTimeout="timespan" />
-</northscale>
+    <socketPool minPoolSize="integer" maxPoolSize="integer" connectionTimeout="timespan" />
+  </northscale>
 </configuration>
 </code></pre>
 
