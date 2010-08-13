@@ -24,9 +24,9 @@ This is a full configuration file:
         <add address="ip address" port="port number" />
       </servers>
       <socketPool minPoolSize="integer" maxPoolSize="integer" connectionTimeout="timespan" deadTimeout="timespan" />
-		<locator type="fully qualified type name" factory="fully qualified type name" />
-		<transcoder type="fully qualified type name" factory="fully qualified type name" />
-		<keyTransformer type="fully qualified type name" factory="fully qualified type name" />
+      <locator type="fully qualified type name" factory="fully qualified type name" />
+      <transcoder type="fully qualified type name" factory="fully qualified type name" />
+      <keyTransformer type="fully qualified type name" factory="fully qualified type name" />
     </memcached>
   </enyim.com>
 </configuration>
