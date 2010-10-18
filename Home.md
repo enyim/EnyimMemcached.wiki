@@ -2,20 +2,20 @@
 
 ### Generic Memcached
 
-If you are using the generic memcached (or derivative) server, your best option is the `Enyim.Caching.MemcachedClient` class. Download the latest Enyim.Memcached.version.zip and reference the `log4net.dll` & `Enyim.Caching.dll` assemblies.
+If you are using the generic memcached (or derivative) server, your best option is the `Enyim.Caching.MemcachedClient` class. Download the latest Enyim.Memcached.version.zip and reference the `Enyim.Caching.dll` assembly.
 
 See also:
 
 - [[MecachedClient Usage]]
 - [[MemcachedClient Configuration]]
 
-### NorthScale specific client
+### Membase  client
 
-If you're using either the [NorthScale Memcahed Server(http://northscale.com) or the [NorthScale Membase Server](http://info.northscale.com/membase-beta-download.html) then the basic client will still work, but the `NorthScale.Store.NorthScaleClient` will provide additional features (for example: automatic configuration). 
+If you're using either [Membase](http://www.membase.com/products-and-services/membase-server) or Membase's Memcached Server 1.0.3 then the basic client will still work, but the `Membase.MembaseClient` will provide additional features (for example: automatic configuration). 
 
-Download the latest NorthScale.Store.version.zip and reference the `log4net.dll`, `Enyim.Caching.dll` & `NorthScale.Store.dll` assemblies.
+Download the latest Membase.version.zip and reference the `Enyim.Caching.dll` & `Membase.dll` assemblies.
 
 See also:
 
-- [[NorthScaleClient Usage]]
-- [[NorthScaleClient configuration]]
+- [[MembaseClient Usage]]
+- [[MembaseClient configuration]]
