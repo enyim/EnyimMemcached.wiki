@@ -84,4 +84,4 @@ For more information, see [[IProviderFactory]].
 
 You should implement this interface if you want to provide your own configuration mechanisms (for example, reading the config from the database), or you just need more flexibility.
 
-There is a default implementation included: `Membase.Store.Configuration.MembaseClientConfiguration`. Its properties correspond with the attributes above.
+There is a default implementation included: `Membase.Configuration.MembaseClientConfiguration`. Its properties correspond with the attributes above.
