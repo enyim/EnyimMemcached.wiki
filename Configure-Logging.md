@@ -52,4 +52,4 @@ Alternatively, you can define your logger from code:
 
 If you use other logging methods you can still make the client to support them.
 
-Implement the [`Enyim.Caching.ILog](/enyim/EnyimMemcached/blob/master/Enyim.Caching/Logging/ILog.cs)` and the `[Enyim.Caching.ILogFactory](/enyim/EnyimMemcached/blob/master/Enyim.Caching/Logging/ILogFactory.cs)` interfaces, then either add it to the config file or use the LogManager to register it.
+Implement the [Enyim.Caching.ILog](/enyim/EnyimMemcached/blob/master/Enyim.Caching/Logging/ILog.cs) and the [Enyim.Caching.ILogFactory](/enyim/EnyimMemcached/blob/master/Enyim.Caching/Logging/ILogFactory.cs) interfaces, then either add it to the config file or use the LogManager to register it.
