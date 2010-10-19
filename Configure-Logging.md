@@ -1,1 +1,55 @@
-TBS
+By default the client comes with logging disabled (uses a NullLogger whihc does nothing), and supports [log4net](http://logging.apache.org/log4net/index.html) and [NLog](http://nlog-project.org/).
+
+## Enable logging
+
+	<configuration>
+	  <configSections>
+	    <sectionGroup name="enyim.com">
+	      <section name="log" type="Enyim.Caching.Configuration.LoggerSection, Enyim.Caching" />
+	    </sectionGroup>
+	  </configSections>
+
+	  <enyim.com>
+	    <log factory="fully qualified type name" />
+	  </enyim.com>
+	</configuration>
+
+You need to declare (see the `sectionGroup`) and add the `enyim.com/log` element. The factory tells the client which logger to use.
+
+### Enable log4net
+
+You need to reference the `Enyim.Cachin.Log4NetAdapter.dll` assembly. (Make sure you reference log4net as well.)
+
+If you're using configuration files you need to declare it in your app.config:
+
+	<enyim.com>
+	  <log factory="Enyim.Caching.Log4NetFactory, Enyim.Caching.Log4NetAdapter" />
+	</enyim.com>
+	
+Alternatively, you can define your logger from code:
+
+	using Enyim.Caching;
+	
+	LogManager.AssignFactory(new Log4NetFactory());
+	
+### Enable NLog
+
+You need to reference the `Enyim.Cachin.NLogAdapter.dll` assembly. (NLog is not included in the binary distribution of the client.)
+
+If you're using configuration files you need to declare it in your app.config:
+
+	<enyim.com>
+	  <log factory="Enyim.Caching.NLogFactory, Enyim.Caching.NLogAdapter" />
+	</enyim.com>
+
+Alternatively, you can define your logger from code:
+
+	using Enyim.Caching;
+
+	LogManager.AssignFactory(new NLogFactory());
+	
+## Supporting other loggers
+
+If you use other logging methods you can still make the client to support them.
+
+Implement the [`Enyim.Caching.ILog](/enyim/EnyimMemcached/blob/master/Enyim.Caching/Logging/ILog.cs)` and the `[Enyim.Caching.ILogFactory](/enyim/EnyimMemcached/blob/master/Enyim.Caching/Logging/ILogFactory.cs)` interfaces, then either add it to the config file or use the LogManager to register it.
