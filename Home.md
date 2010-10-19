@@ -19,3 +19,7 @@ See also:
 
 - [[MembaseClient Usage]]
 - [[MembaseClient configuration]]
+
+--------
+
+Until we have a toc or something, here is the [[Configure Logging]] page.
