@@ -38,7 +38,7 @@ Urls are usually in the form `http://HOST:8091/pools/default` but you should cop
 
 * `bucketName`: Specify which bucket this configuration should use. If not specified the client will use the `default` bucket.
 * `bucketPassword`: Membase supports custom passwords per buckets, which should be specified here. If not specified, the bucket's name will be used. To connecto to an unauthenticate dbucket use empty string. `bucketPassword=""`
-* `userName`/`password`: If the Membase cluster is secured you need to specify the cluster's user name and password here. Note: it is not recommended to store plain text passwords in configuration files, you should "always encrypt them":http://msdn.microsoft.com/en-us/library/ms998283(v=MSDN.10).aspx.
+* `userName`/`password`: If the Membase cluster is secured you need to specify the cluster's user name and password here. Note: it is not recommended to store plain text passwords in configuration files, you should [always encrypt them](http://msdn.microsoft.com/en-us/library/ms998283.aspx).
 
 Note: the current behavior of the `bucketPassword` is implemented to keep compatibility with the Memcached server and the Membase betas. This might change in later releases (when only Membase needs to be supported). 
 
