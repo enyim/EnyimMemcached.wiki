@@ -1,4 +1,4 @@
-By default the client comes with logging disabled (uses a NullLogger whihc does nothing), and supports [log4net](http://logging.apache.org/log4net/index.html) and [NLog](http://nlog-project.org/).
+By default the client comes with logging disabled (uses a NullLogger which does nothing), and supports [log4net](http://logging.apache.org/log4net/index.html) and [NLog](http://nlog-project.org/).
 
 ## Enable logging
 
