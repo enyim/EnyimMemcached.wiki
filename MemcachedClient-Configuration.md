@@ -115,7 +115,7 @@ See also [[IProviderFactory]].
 
 #### memcached/performanceMonitor
 
-Used to define a performance monitor instance which can provide statistics about the client. Either `type` or `factory` must be provided (`factory` takes precedence if both are specified). See [[Configuring the Performance Monitor]] about enabling this feature.
+Used to define a performance monitor instance which can provide statistics about the client. Either `type` or `factory` must be provided (`factory` takes precedence if both are specified). See [[Configure the Performance Monitor]] about enabling this feature.
 
 * `type` must be the fully qualified name of a Type implementing `IPerformanceMonitor`
 * `factory` must be the fully qualified name of a Type implementing `IProviderFactory<IPerformanceMonitor>`
