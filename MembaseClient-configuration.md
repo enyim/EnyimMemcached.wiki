@@ -7,6 +7,7 @@ The configuration of the Membase client is similar to the basic MemcacedClient's
 
 This is a full configuration file:
 
+```xml
 	<configuration>
 	  <configSections>
 	    <section name="membase" type="Membase.Configuration.MembaseClientSection, Membase" />
@@ -23,6 +24,7 @@ This is a full configuration file:
 	    <keyTransformer type="fully qualified type name" factory="fully qualified type name" />
 	  </membase>
 	</configuration>
+```
 
 All elements are optional except where specified.
 
