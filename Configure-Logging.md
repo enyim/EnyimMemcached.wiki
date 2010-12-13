@@ -2,6 +2,7 @@ By default the client comes with logging disabled (uses a NullLogger which does 
 
 ## Enable logging
 
+```xml
 	<configuration>
 	  <configSections>
 	    <sectionGroup name="enyim.com">
@@ -13,6 +14,7 @@ By default the client comes with logging disabled (uses a NullLogger which does 
 	    <log factory="fully qualified type name" />
 	  </enyim.com>
 	</configuration>
+```
 
 You need to declare (see the `sectionGroup`) and add the `enyim.com/log` element. The factory tells the client which logger to use.
 
