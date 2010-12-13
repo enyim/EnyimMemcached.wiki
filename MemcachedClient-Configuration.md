@@ -82,11 +82,8 @@ The following locators are included by default:
 - `Enyim.Caching.KetamaNodeLocator, Enyim.Caching` Ketama locator, compatible with spymemcached. Uses MD5 for the hash ring. Additionally this can be specified using a factory, `Enyim.Caching.KetamaNodeLocatorFactory, Enyim.Caching`, so it can use different hash algorithms:
 
 ```xml
-	<locator factory="Enyim.Caching.KetamaNodeLocatorFactory, Enyim.Caching" hashName="md5|sha1|
-		tiger|crc|
-		fnv1_32|fnv1_64|
-		fnv1a_32|fnv1a_64|
-		murmur|oneatatime" />
+	<locator factory="Enyim.Caching.KetamaNodeLocatorFactory, Enyim.Caching"
+		hashName="md5|sha1|tiger|crc|fnv1_32|fnv1_64|fnv1a_32|fnv1a_64|murmur|oneatatime" />
 ```
 
 See also [[IProviderFactory]].
