@@ -47,7 +47,7 @@ This section is used as default, if no other config is provided to the client.
 
 Add each of your memcached server's address and port here. Both IP addresses and host names are supported.
 
-Make sure you use the same order in every configuration you have in the application (for example on each webserver in your cluster), otherwise the consistent hashing algorithm may assign items to nodes differently.
+Make sure you use the same order in every configuration you have in the application (for example on each web server in your cluster), otherwise the consistent hashing algorithm may assign items to nodes differently.
 
 #### memcached/socketPool
 
@@ -67,7 +67,7 @@ The connection pool works the following way:
 2. Each operation takes a socket from the pool
 3. If the pool has no unused connection but it did not reach `maxPoolSize`, then a new socket will be created. The client will wait for `connectionTimeout` to establish the connection. If it expires, the node will be marked as dead.
 4. If the pool has no unused connection and it did reach `maxPoolSize` (a semaphore is used to track this), the client will wait for `queueTimeout`. If it still cannot acquire one, the node will be marked as dead. The the pool only gets full when a) maxPoolSize is to low while the load is high, or b) a node goes down. A low value here ensures that the application will not eat up all threads while waiting for all connections to timeout when a node goes down.
-5. The first time a node goes down a timer will be started whhich will periodically (see `deadTimeout`) check the marked nodes if they are available. The timer will be stopped when all nodes come online.
+5. The first time a node goes down a timer will be started which will periodically (see `deadTimeout`) check the marked nodes if they are available. The timer will be stopped when all nodes come online.
 
 #### memcached/locator
 
@@ -115,7 +115,7 @@ See also [[IProviderFactory]].
 
 #### memcached/performanceMonitor
 
-Used to define a perfoamce monitor instance which can provide statistics about the client. Either `type` or `factory` must be provided (`factory` takes precedence if both are specified). See [[Configuring-PerformanceMonitor]] about enabling this feature.
+Used to define a performance monitor instance which can provide statistics about the client. Either `type` or `factory` must be provided (`factory` takes precedence if both are specified). See [[Configuring-PerformanceMonitor]] about enabling this feature.
 
 * `type` must be the fully qualified name of a Type implementing `IPerformanceMonitor`
 * `factory` must be the fully qualified name of a Type implementing `IProviderFactory<IPErformanceMonitor>`
