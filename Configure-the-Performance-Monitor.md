@@ -24,3 +24,44 @@ Edit your configuration file, and add the `performanceMonitor` element:
 The name attribute will be used as the instance name for the counters. It is required and must be different for each configuration.
 
 [[perfmon.png]]
+
+### Membase client
+
+The MembaseClient automatically uses the bucket name for the instance name, thus its the configuration is different. (It uses a different factory.)
+
+```xml
+	  <membase>
+			...
+	      <performanceMonitor factory="Membase.Configuration.DefaultPerformanceMonitorFactory, Membase" />
+	  </membase>
+```
+
+### Implementing a custom performance monitor
+
+To provide custom monitoring the `Enyim.Caching.Memcached.IPerformanceMonitor` interface must be implemented. If the monitor requires custom initialization an additional factory must created by implementing the `IProviderFactory<IPerfomanceMonitor>` interface.
+	
+Registering the monitor (no custom initialization):
+
+```xml
+	  <enyim.com>
+	    <memcached>
+			...
+	      <performanceMonitor type="fully qualified name of the performance monitor"/>
+	    </memcached>
+	  </enyim.com>
+```
+
+Registering the monitor with a factory:
+
+```xml
+	  <enyim.com>
+	    <memcached>
+			...
+	      <performanceMonitor factory="fully qualified name of the performance monitor factpry" customArg1="value" customArg2="value" />
+	    </memcached>
+	  </enyim.com>
+```
+
+### Implementing a custom performance monitor for Membase
+
+The MembaseClient requires the `Membase.Configuration.IMembasePerformanceMonitorFactory` to be implemented. This factory also returns an IPerformanceMonitor instance, so existing monitors can be used.
