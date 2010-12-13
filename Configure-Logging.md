@@ -24,15 +24,19 @@ You need to reference the `Enyim.Cachin.Log4NetAdapter.dll` assembly. (Make sure
 
 If you're using configuration files you need to declare it in your app.config:
 
+```xml
 	<enyim.com>
 	  <log factory="Enyim.Caching.Log4NetFactory, Enyim.Caching.Log4NetAdapter" />
 	</enyim.com>
+```
 	
 Alternatively, you can define your logger from code:
 
+```c#
 	using Enyim.Caching;
 	
 	LogManager.AssignFactory(new Log4NetFactory());
+```
 	
 ### Enable NLog
 
@@ -40,16 +44,20 @@ You need to reference the `Enyim.Cachin.NLogAdapter.dll` assembly. (NLog is not 
 
 If you're using configuration files you need to declare it in your app.config:
 
+```xml
 	<enyim.com>
 	  <log factory="Enyim.Caching.NLogFactory, Enyim.Caching.NLogAdapter" />
 	</enyim.com>
+```
 
 Alternatively, you can define your logger from code:
 
+```c#
 	using Enyim.Caching;
 
 	LogManager.AssignFactory(new NLogFactory());
-	
+```
+
 ## Supporting other loggers
 
 If you use other logging methods you can still make the client to support them.
