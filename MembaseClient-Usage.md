@@ -1,8 +1,8 @@
 `MembaseClient` inherits from `MemcachedClient`, so all operations are the same, the only difference is in the creation.
 
-````c#
+```c#
 	MembaseClient client = new MembaseClient(configuration, bucketName);
-````
+```
 
 The `configuration` can come either from app.config or can be a custom `IMembaseClientConfiguration` implementation. The `bucketName` must be a preconfigured bucket name from the cluster.
 
