@@ -20,7 +20,7 @@ This will connect us to the "default" bucket, and the client is ready to do the 
 
 Never create a client multiple times. Or if you have a very good reason, at least use the `using(...){ }` construct to release the resources.
 
-````c#
+```c#
 	private Profile GetProfile(string user)
 	{
 		MembaseClient client = new MembaseClient("profileBucket");
@@ -29,13 +29,13 @@ Never create a client multiple times. Or if you have a very good reason, at leas
 		if (p == null) 
 			....
 	}
-````
+```
 
 ### This is how you should do it:
 
 Create the cache as early as possible while your application is initializing, then share the instances amongst as many parts/modules as you can. Most applications have a cache layer, this is a good candidate for doing the initialization and for exposing it to the other parts of the application.
 
-````c#
+```c#
 	public static MembaseClient ProfileCache;
 	public static MembaseClient OtherCache;
 
@@ -52,4 +52,4 @@ Create the cache as early as possible while your application is initializing, th
 		if (p == null) 
 			....
 	}
-````
+```
