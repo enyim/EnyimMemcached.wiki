@@ -27,7 +27,7 @@ The name attribute will be used as the instance name for the counters. It is req
 
 ### Membase client
 
-The MembaseClient automatically uses the bucket name for the instance name, thus its the configuration is different. (It uses a different factory.)
+The MembaseClient automatically uses the bucket name for the instance name, thus its configuration is different. (It uses a different factory.)
 
 ```xml
 	  <membase>
