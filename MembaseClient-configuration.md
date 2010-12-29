@@ -50,11 +50,13 @@ Note2: The bucketPassword had a different behavior in older versions. (When it w
 Same as the MemcachedClient's socketPool configuration: defines how the client should handle the connections to the servers.
 
 * `minPoolSize` _(optional, `10`)_: The minimum number of connections opened to each Membase server.
-* `maxPoolSize` _(optional, `200`)_: The maximum number of connections that can be opened to each Membase server.
+* `maxPoolSize` _(optional, `20`)_: The maximum number of connections that can be opened to each Membase server.
 * `connectionTimeout` _(optional, `00:00:10`)_: The amount of time the client is waiting to a) eastablish a connection to the memcached server, b) get a free connection from the pool. If it times out the operation will fail. (And return `false` or `null`, depending on the operation.)
 * `deadTimeout` _(optional, `00:00:10`)_: When all pool urls are unavailable the client will check the first one again after `deadTimeout` time elapses. Additionally, the client has a basic dead node detection mechanism which will also use this timeout to reconnect servers which went offline.
 
-You mostly need to pay attention to the `servers` element and specify the bucket name and the urls. The other values have sane defaults.
+Note: Usually you only need to add the server urls and set the bucket name & password. The other values have sane defaults.
+
+See also [[MemcachedClient Configuration]]#memcached/socketPool for more details.
 
 #### membase/locator
 
