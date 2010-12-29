@@ -14,7 +14,7 @@ This is a full configuration file:
 	  </configSections>
 	
 	  <membase>
-	    <servers bucket="bucket name" bucketPassword="bucket password" userName="string" password="string">
+	    <servers bucket="bucket name" bucketPassword="bucket password">
 	      <add uri="pool url" />
 	      <add uri="pool url" />
 	    </servers>
@@ -39,10 +39,11 @@ This element is used to specify the pool urls which will provide the configurati
 Urls are usually in the form `http://HOST:8091/pools/default` but you should copy the host and port from the url of the Membase web console. Makes sure you keep the `/pools/default` at the end of the url!
 
 * `bucketName`: Specify which bucket this configuration should use. If not specified the client will use the `default` bucket.
-* `bucketPassword`: Membase supports custom passwords per buckets, which should be specified here. If not specified, the bucket's name will be used. To connecto to an unauthenticate dbucket use empty string. `bucketPassword=""`
-* `userName`/`password`: If the Membase cluster is secured you need to specify the cluster's user name and password here. Note: it is not recommended to store plain text passwords in configuration files, you should [always encrypt them](http://msdn.microsoft.com/en-us/library/ms998283.aspx).
+* `bucketPassword`: Membase supports custom passwords per buckets, which should be specified here. Do not define this attribute, if the bucket has no password. (Leaving it empty works too. `bucketPassword=""`)
 
-Note: the current behavior of the `bucketPassword` is implemented to keep compatibility with the Memcached server and the Membase betas. This might change in later releases (when only Membase needs to be supported). 
+Note: it is not recommended to store plain text passwords in configuration files, you should [always encrypt them](http://msdn.microsoft.com/en-us/library/ms998283.aspx).
+
+Note2: The bucketPassword had a different behavior in older versions. (When it was set to `null` the client used the name of the bucket.) As of 2.11 bucket passwords must be explicitly set.
 
 #### membase/socketPool
 
