@@ -20,7 +20,7 @@ You need to declare (see the `sectionGroup`) and add the `enyim.com/log` element
 
 ### Enable log4net
 
-You need to reference the `Enyim.Cachin.Log4NetAdapter.dll` assembly. (Make sure you reference log4net as well.)
+You need to reference the `Enyim.Caching.Log4NetAdapter.dll` assembly. (Make sure you reference log4net as well.)
 
 If you're using configuration files you need to declare it in your app.config:
 
