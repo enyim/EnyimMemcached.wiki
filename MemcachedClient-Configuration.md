@@ -54,7 +54,7 @@ Make sure you use the same order in every configuration you have in the applicat
 Defines how the client should handle the connections to the Memcached servers. All attributes are optional.
 
 * `minPoolSize`: The minimum number of connections opened to each Memcached server. Default is `10`.
-* `maxPoolSize`: The maximum number of connections that can be opened to each Memcached server. Default is `200`.
+* `maxPoolSize`: The maximum number of connections that can be opened to each Memcached server. Default is `20`.
 * `connectionTimeout`: The amount of time the client is waiting to establish a connection to the memcached server. If it times out the current operation will fail and the node will be marked as unresponsive.
 * `deadTimeout`: The amount of time the client is waiting to check the state of an unresponsive node. Default is `00:00:10`.
 * `queueTimeout`: The amount of time the client is waiting to acquire a socket when the pool reached `maxPoolSize`.  If it times out the current operation will fail and the node will be marked as unresponsive. Default is `00:00:00.100` (100msecs). _New in 2.8+_
@@ -68,6 +68,8 @@ The connection pool works the following way:
 3. If the pool has no unused connection but it did not reach `maxPoolSize`, then a new socket will be created. The client will wait for `connectionTimeout` to establish the connection. If it expires, the node will be marked as dead.
 4. If the pool has no unused connection and it did reach `maxPoolSize` (a semaphore is used to track this), the client will wait for `queueTimeout`. If it still cannot acquire one, the node will be marked as dead. The the pool only gets full when a) maxPoolSize is to low while the load is high, or b) a node goes down. A low value here ensures that the application will not eat up all threads while waiting for all connections to timeout when a node goes down.
 5. The first time a node goes down a timer will be started which will periodically (see `deadTimeout`) check the marked nodes if they are available. The timer will be stopped when all nodes come online.
+
+**Note**: maxPoolSize had a much larger value in 2.6 and below. Until you can upgrade it's recommended to set to the optimal value  in your configuration files manually (see above).
 
 #### memcached/locator
 
