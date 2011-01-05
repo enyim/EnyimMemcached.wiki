@@ -55,6 +55,7 @@ Same as the MemcachedClient's socketPool configuration: defines how the client s
 * `deadTimeout` _(optional, `00:00:10`)_: When all pool urls are unavailable the client will check the first one again after `deadTimeout` time elapses. Additionally, the client has a basic dead node detection mechanism which will also use this timeout to reconnect servers which went offline.
 
 Note: Usually you only need to add the server urls and set the bucket name & password. The other values have sane defaults.
+Note2: maxPoolSize's default value was 100 in 2.10 and below. Until you can upgrade it's recommended to manually set it to a lower value.
 
 See also [[MemcachedClient Configuration]]#memcached/socketPool for more details.
 
