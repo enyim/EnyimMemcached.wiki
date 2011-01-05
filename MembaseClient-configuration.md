@@ -41,9 +41,8 @@ Urls are usually in the form `http://HOST:8091/pools/default` but you should cop
 * `bucketName`: Specify which bucket this configuration should use. If not specified the client will use the `default` bucket.
 * `bucketPassword`: Membase supports custom passwords per buckets, which should be specified here. Do not define this attribute, if the bucket has no password. (Leaving it empty works too. `bucketPassword=""`)
 
-Note: it is not recommended to store plain text passwords in configuration files, you should [always encrypt them](http://msdn.microsoft.com/en-us/library/ms998283.aspx).
-
-Note2: The bucketPassword had a different behavior in older versions. (When it was set to `null` the client used the name of the bucket.) As of 2.11 bucket passwords must be explicitly set.
+**Note**: it is not recommended to store plain text passwords in configuration files, you should [always encrypt them](http://msdn.microsoft.com/en-us/library/ms998283.aspx).  
+**Note 2**: The bucketPassword had a different behavior in older versions. (When it was set to `null` the client used the name of the bucket.) As of 2.11 bucket passwords must be explicitly set.
 
 #### membase/socketPool
 
@@ -54,8 +53,8 @@ Same as the MemcachedClient's socketPool configuration: defines how the client s
 * `connectionTimeout` _(optional, `00:00:10`)_: The amount of time the client is waiting to a) eastablish a connection to the memcached server, b) get a free connection from the pool. If it times out the operation will fail. (And return `false` or `null`, depending on the operation.)
 * `deadTimeout` _(optional, `00:00:10`)_: When all pool urls are unavailable the client will check the first one again after `deadTimeout` time elapses. Additionally, the client has a basic dead node detection mechanism which will also use this timeout to reconnect servers which went offline.
 
-Note: Usually you only need to add the server urls and set the bucket name & password. The other values have sane defaults.
-Note2: maxPoolSize's default value was 100 in 2.10 and below. Until you can upgrade it's recommended to manually set it to a lower value.
+**Note**: Usually you only need to add the server urls and set the bucket name & password. The other values have sane defaults.  
+**Note 2**: maxPoolSize's default value was 100 in 2.10 and below. Until you can upgrade it's recommended to manually set it to a lower value.
 
 See also [[MemcachedClient Configuration]]#memcached/socketPool for more details.
 
