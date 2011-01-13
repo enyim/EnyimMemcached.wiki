@@ -2,12 +2,12 @@
 
 * Configuration
   * [[MemcachedClient Configuration]]
-  * [[MembaseClient configuration]]
+  * [[MembaseClient Configuration]]
   * [[Configure Logging]]
   * [[Configure the Performance Monitor]]
 * Usage
   * [[MecachedClient Usage]]
-  * [[MembaseClient configuration]]
+  * [[MembaseClient Configuration]]
 
 --------
 
