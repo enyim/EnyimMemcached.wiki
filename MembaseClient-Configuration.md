@@ -56,7 +56,7 @@ Same as the MemcachedClient's socketPool configuration: defines how the client s
 **Note**: Usually you only need to add the server urls and set the bucket name & password. The other values have sane defaults.  
 **Note 2**: maxPoolSize's default value was 100 in 2.10 and below. Until you can upgrade it's recommended to manually set it to a lower value.
 
-See also [[MemcachedClient Configuration]]#memcached/socketPool for more details.
+See also **memcached/socketPool ** for more details.
 
 #### membase/locator
 
