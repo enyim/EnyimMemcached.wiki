@@ -7,7 +7,7 @@
   * [[Configure the Performance Monitor]]
 * Usage
   * [[MecachedClient Usage]]
-  * [[MembaseClient Configuration]]
+  * [[MembaseClient Usage]]
 
 --------
 
