@@ -6,7 +6,7 @@
   * [[Configure Logging]]
   * [[Configure the Performance Monitor]]
 * Usage
-  * [[MecachedClient Usage]]
+  * [[MemcachedClient Usage]]
   * [[MembaseClient Usage]]
 
 --------
