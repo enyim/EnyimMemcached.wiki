@@ -58,6 +58,34 @@ Alternatively, you can define your logger from code:
 	LogManager.AssignFactory(new NLogFactory());
 ```
 
+## Diagnostics Logging
+
+The package includes a basic diagnostics logger which dumps every log message sent by the client (DEBUG verbosity). It's recommended to only enable this logger if you do not use log4net or NLog **and** you need to figure out why the client fails. **Do not use it in production because it seriously impacts the performance.**
+
+If you're using configuration files you need to declare it in your app.config:
+
+```xml
+	<enyim.com>
+	  <log factory="Enyim.Caching.DiagnosticLogFactory, Enyim.Caching" />
+	</enyim.com>
+```
+
+You also need to specify the log path:
+
+```xml
+	<appSettings>
+	  <add key="Enyim.Caching.Diagnostics.LogPath" value="file path" />
+	</appSettings>
+```
+
+Code:
+
+```c#
+	using Enyim.Caching;
+
+	LogManager.AssignFactory(new DiagnosticsLogFactory("path to the log file"));
+```
+
 ## Supporting other loggers
 
 If you use other logging methods you can still make the client to support them.
