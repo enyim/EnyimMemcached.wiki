@@ -12,7 +12,7 @@ If the pools are configured in the app.config, and we do not have any buckets, w
 
 This will connect us to the "default" bucket, and the client is ready to do the work:
 
-	client.Set(StoreMode.Set, "Test", "Hello World");
+	client.Store(StoreMode.Set, "Test", "Hello World");
 
 *Important!* Just like the `MemcachedClient`, this is a "heavy object", as in creating and initializing the client is quite expensive. (_It connects to the pools, discovers the buckets, starts the socket pools, etc._) So, DO NOT create a client every time you want to perform an operation (well, you can, but 1) you need to Dispose() it after you finished, and it will 2) considerably slow down your application).
 
