@@ -4,16 +4,17 @@ The DefaultTranscoder uses binary serialization to store items in Memcached (Mem
 
 ## Data Storage
 
-- Null is stored with type code 0 (`Empty`), and it has no data.
+- Null is stored with type flag 0 (`Empty`), and it has no data.
+- Byte arrays are stored as is. They also have a special type flag: 0xfa52.
 - Numbers are serialized using the [System.BitConverter](http://msdn.microsoft.com/en-us/library/system.bitconverter.aspx) class. The serialized data will be the same long as the original (ie. Int32 -> 4 bytes), and in little endian byte order.
-- Byte arrays are stored as is.
 - Strings are encoded into UTF-8 byte array
-- All other types are stored using the [BinaryFormatter](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.formatters.binary.binaryformatter(v=VS.100).aspx) class. This requires that the value is [marked as serializable](http://msdn.microsoft.com/en-us/library/ms973893.aspx).
-
+- All other types are stored using the [BinaryFormatter](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.formatters.binary.binaryformatter\(v=VS.100\).aspx) class. This requires that the value is [marked as serializable](http://msdn.microsoft.com/en-us/library/ms973893.aspx).
 
 ## Type flags
 
-The type code is derived from the .NET TypeCode class:
+The type code is derived from the .NET TypeCode assigned to the input data using the following formula: `0x100 | (int)typeCode`.
+
+E.g.: a `string` value has the flag 0x112 
 
 ```c#
 	public enum TypeCode
@@ -70,3 +71,12 @@ The type code is derived from the .NET TypeCode class:
 		String = 18,
 	}
 ```
+
+## Deserialization
+
+To increase the compatibility with other clients, the DefaultTranscoder applies the followings during deserialization
+
+1. Flag == RawDataFlag? Returns the data as it is.
+2. Flag == 0? If the server send any data, it will be treated as `string`. Otherwise it will be treated as `null`.
+3. Flag == Known TypeCode? Deserialize the data.
+4. Exception
