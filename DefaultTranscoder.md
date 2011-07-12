@@ -1,6 +1,6 @@
 # DefaultTranscoder
 
-The DefaultTranscoder uses binary serialization to store items in Memcached (Membase, Couchbase, etc.). Type information is stored in the 'Flags' member of the protocol header. (See Section [4.3](http://code.google.com/p/memcached/wiki/MemcacheBinaryProtocol).)
+The DefaultTranscoder uses binary serialization to store items in Memcached (Membase, Couchbase, etc.). Type information is stored in the 'Flags' member of the protocol header. (See Section 4.3 of the [binary protocol definition](http://code.google.com/p/memcached/wiki/MemcacheBinaryProtocol).)
 
 ## Type flags
 
