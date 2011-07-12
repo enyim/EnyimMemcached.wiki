@@ -61,3 +61,11 @@ The type code is derived from the .NET TypeCode class:
 		String = 18,
 	}
 ```
+
+## Data Storage
+
+- Null is stored with type code 0 (`Empty`), and it has no data.
+- Numbers are serialized using the [System.BitConverter](http://msdn.microsoft.com/en-us/library/system.bitconverter.aspx) class. The serialized data will be the same long as the original (ie. Int32 -> 4 bytes), and in little endian byte order.
+- Byte arrays are stored as is.
+- Strings are encoded into UTF-8 byte array
+- All other types are stored using the [BinaryFormatter](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.formatters.binary.binaryformatter(v=VS.100).aspx) class. This requires that the value is [marked as serializable](http://msdn.microsoft.com/en-us/library/ms973893.aspx).
