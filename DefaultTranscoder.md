@@ -8,7 +8,7 @@ The DefaultTranscoder uses binary serialization to store items in Memcached (Mem
 - Byte arrays are stored as is. They also have a special type flag: 0xfa52.
 - Numbers are serialized using the [System.BitConverter](http://msdn.microsoft.com/en-us/library/system.bitconverter.aspx) class. The serialized data will be the same long as the original (ie. Int32 -> 4 bytes), and in little endian byte order. This does not apply to decimals.
 - Strings are encoded into UTF-8 byte array
-- All other types are stored using the [BinaryFormatter](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.formatters.binary.binaryformatter\(v=VS.100\).aspx) class. This requires that the value is [marked as serializable](http://msdn.microsoft.com/en-us/library/ms973893.aspx).
+- All other types are stored using the [BinaryFormatter](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.formatters.binary.binaryformatter.aspx) class. This requires that the value is [marked as serializable](http://msdn.microsoft.com/en-us/library/ms973893.aspx).
 
 ## Type flags
 
