@@ -40,8 +40,8 @@ Urls are usually in the form `http://HOST:8091/pools/default` but you should cop
 
 * `bucketName`: Specify which bucket this configuration should use. If not specified the client will use the `default` bucket.
 * `bucketPassword`: Membase supports custom passwords per buckets, which should be specified here. Do not define this attribute, if the bucket has no password. (Leaving it empty works too. `bucketPassword=""`)
-* `retryCount`: The client needs to have a persistent HTTP connection to the cluster controller to get notified about the changes. When this connection is closed, the client treats this controller node as 'down'. However some load balancers (especially Amazon EC2) closes idle connections after a period of time, thus messing up the dead node detection of the client. `retryCount` instructs the client to reconnect to the node N times before giving up and treating the node as not working.
-* `retryTimeout`: Specifies the interval between connection attempts to the controller node. (Note: operations are not retried, this value is used with the `retryCount` only.)
+* `retryCount` _(optional, `0`)_: The client needs to have a persistent HTTP connection to the cluster controller to get notified about the changes. When this connection is closed, the client treats this controller node as 'down'. However some load balancers (especially Amazon EC2) closes idle connections after a period of time, thus messing up the dead node detection of the client. `retryCount` instructs the client to reconnect to the node N times before giving up and treating the node as not working.
+* `retryTimeout` _(optional, `00:00:00.500`)_: Specifies the interval between connection attempts to the controller node. (Note: operations are not retried, this value is used with the `retryCount` only.)
 
 **Note**: it is not recommended to store plain text passwords in configuration files, you should [always encrypt them](http://msdn.microsoft.com/en-us/library/ms998283.aspx).  
 **Note 2**: The bucketPassword had a different behavior in older versions. (When it was set to `null` the client used the name of the bucket.) As of 2.11 bucket passwords must be explicitly set.
