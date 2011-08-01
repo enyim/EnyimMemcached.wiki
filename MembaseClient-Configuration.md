@@ -14,7 +14,7 @@ This is a full configuration file:
 	  </configSections>
 	
 	  <membase>
-	    <servers bucket="bucket name" bucketPassword="bucket password" retryCount="2" retryTimeout="00:00:02">
+	    <servers bucket="bucket name" bucketPassword="bucket password" retryCount="integer" retryTimeout="timespan">
 	      <add uri="pool url" />
 	      <add uri="pool url" />
 	    </servers>
