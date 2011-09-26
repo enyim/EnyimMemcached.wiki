@@ -24,7 +24,7 @@ Tags are not pushed automatically, so the --tags option must be used:
 
     git push origin --tags
 
-The `cb` prefix is important, this is how the build process finds the version info tags. If required this can be changed by editing the `Membase.csproj`/`Enyim.Caching.csproj` files:
+The `mb/emc` prefix is important, this is how the build process finds the version info tags. If required this can be changed by editing the `Membase.csproj`/`Enyim.Caching.csproj` files:
 
     <GitTagMatch>mb*</GitTagMatch>
 
