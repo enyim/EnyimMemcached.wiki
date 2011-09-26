@@ -24,11 +24,11 @@ Tags are not pushed automatically, so the --tags option must be used:
 
     git push origin --tags
 
-The `mb/emc` prefix is important, this is how the build process finds the version info tags. If required this can be changed by editing the `Membase.csproj`/`Enyim.Caching.csproj` files:
+The `mb/emc` prefix is important, this is how the build process finds the version info tags. The prefix/pattern can be changed by editing the `Membase.csproj`/`Enyim.Caching.csproj` files:
 
     <GitTagMatch>mb*</GitTagMatch>
 
-The value if the `GitTagMatch` must be a regular expression whihc is passed to `git tag`. It must select tags matching the following pattern: `^([a-zA-Z]*)(?'Major'\d+)\.(?'Minor'\d+)(-(?'Revision'\d+))?` This pattern can be adjusted in `build\VersionInfo.targets`.
+The value if the `GitTagMatch` must be a regular expression which is passed to `git tag`. It must select tags matching the following pattern: `^([a-zA-Z]*)(?'Major'\d+)\.(?'Minor'\d+)(-(?'Revision'\d+))?` This pattern can be adjusted in `build\VersionInfo.targets`.
 
 The resulting assembly will have its version metadata set to the versions parsed by the build script. This can be verified in the Windows Explorer's Properties window. (Or an IL disassembler tool, like Reflector/ILSpy.)
 
