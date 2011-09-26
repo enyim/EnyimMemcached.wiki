@@ -25,9 +25,9 @@ Tags are not pushed automatically, so the --tags option must be used:
 
     git push origin --tags
 
-The `cb` prefix is important, this is how the build process finds the version info tags. If required this can be changed by editing the `Couchbase.csproj` file:
+The `cb` prefix is important, this is how the build process finds the version info tags. If required this can be changed by editing the `Membase.csproj`/`Enyim.Caching.csproj` files:
 
-    <GitTagMatch>cb*</GitTagMatch>
+    <GitTagMatch>mb*</GitTagMatch>
 
 The value if the `GitTagMatch` must be a regular expression whihc is passed to `git tag`. It must select tags matching the following pattern: `^([a-zA-Z]*)(?'Major'\d+)\.(?'Minor'\d+)(-(?'Revision'\d+))?` This pattern can be adjusted in `build\VersionInfo.targets`.
 
@@ -46,7 +46,7 @@ Note: If you're in an x64 environment you need to run both both the x86 and the 
 * C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\NETFX 4.0 Tools\x64\sn.exe
 * C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\NETFX 4.0 Tools\sn.exe
 
-Release builds however, do require that you have physical access to couchbase.snk. You can override this and use a custom snk, but keep in mind that the resulting assembly will have a different identity than the official one and you can run into several issues by using it.
+Release builds however, do require that you have physical access to enyim.snk. You can override this and use a custom snk, but keep in mind that the resulting assembly will have a different identity than the official one and you can run into several issues by using it.
 
 ## Build Process
 
