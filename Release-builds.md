@@ -5,7 +5,6 @@ The following software is required to build the library:
 - .NET Framework 4.0 ([download](http://www.microsoft.com/download/en/details.aspx?id=17851))
 - PowerShell 2.0 ([download](http://support.microsoft.com/kb/968929))
 - 7-Zip ([download](http://www.7-zip.org/), must be installed to the default location)
-- ILMerge ([download](http://www.microsoft.com/download/en/details.aspx?displaylang=en&id=17630), must be installed to the default location) 
 - Git ([msysgit](http://code.google.com/p/msysgit/downloads/list), recommended install options are `Run Git from the Windows Command Prompt` and `core.autocrlf=true`)
 
 ## Versioning
