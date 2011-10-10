@@ -66,7 +66,7 @@ If you're using configuration files you need to declare it in your app.config:
 
 ```xml
 	<enyim.com>
-	  <log factory="Enyim.Caching.DiagnosticLogFactory, Enyim.Caching" />
+	  <log factory="Enyim.Caching.DiagnosticsLogFactory, Enyim.Caching" />
 	</enyim.com>
 ```
 
