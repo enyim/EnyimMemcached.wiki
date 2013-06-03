@@ -13,7 +13,7 @@ If the default configuration section (enyim.com/memcached) exists in the app.con
 This will create the server pool, initialize the sockets, and the client is ready to roll:
 
 ```c#
-    client.Set(StoreMode.Set, "Test", "Hello World");
+    client.Store(StoreMode.Set, "Test", "Hello World");
 ```
 
 *Important!* `MemcachedClient` is a "heavy object", as in creating and initializing the client is quite expensive. (_It has a socket pool inside, needs to calculate the tables for the consistent hashing, etc._) So, DO NOT create a client every time you want to perform an operation (_well, you can, but 1) you need to Dispose() it after you finished, and 2) this will slow down your application considerably_).
