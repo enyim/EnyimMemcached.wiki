@@ -99,10 +99,10 @@ Used to normalize/validate the item keys before sending them to the server. Eith
 
 The following transformers are included by default:
 
-- `Enyim.Caching.DefaultKeyTransformer, Enyim.Caching` It does not change the keys, only checks for invalid characters. (ASCII code < 32)
-- `Enyim.Caching.TigerHashKeyTransformer, Enyim.Caching` Uses TigerHash to hash the keys. Faster than SHA1, recommended when using long (> 150 chars) keys.
-- `Enyim.Caching.SHA1KeyTransformer, Enyim.Caching` Uses SHA1 to hash the keys.
-- `Enyim.Caching.Base64KeyTransformer, Enyim.Caching` Uses base-64 encoding on the item keys.
+- `Enyim.Caching.Memcached.DefaultKeyTransformer, Enyim.Caching` It does not change the keys, only checks for invalid characters. (ASCII code < 32)
+- `Enyim.Caching.Memcached.TigerHashKeyTransformer, Enyim.Caching` Uses TigerHash to hash the keys. Faster than SHA1, recommended when using long (> 150 chars) keys.
+- `Enyim.Caching.Memcached.SHA1KeyTransformer, Enyim.Caching` Uses SHA1 to hash the keys.
+- `Enyim.Caching.Memcached.Base64KeyTransformer, Enyim.Caching` Uses base-64 encoding on the item keys.
 
 See also [[IProviderFactory]].
 
