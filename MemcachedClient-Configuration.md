@@ -55,7 +55,7 @@ Defines how the client should handle the connections to the Memcached servers. A
 
 * `minPoolSize`: The minimum number of connections opened to each Memcached server. Default is `10`.
 * `maxPoolSize`: The maximum number of connections that can be opened to each Memcached server. Default is `20`.
-* `connectionTimeout`: The amount of time the client is waiting to establish a connection to the memcached server. If it times out the current operation will fail and the node will be marked as unresponsive.
+* `connectionTimeout`: The amount of time the client is waiting to establish a connection to the memcached server. If it times out the current operation will fail and the node will be marked as unresponsive. Default is `00:00:10`.
 * `deadTimeout`: The amount of time the client is waiting to check the state of an unresponsive node. Default is `00:00:10`.
 * `queueTimeout`: The amount of time the client is waiting to acquire a socket when the pool reached `maxPoolSize`.  If it times out the current operation will fail and the node will be marked as unresponsive. Default is `00:00:00.100` (100msecs). _New in 2.8+_
 
