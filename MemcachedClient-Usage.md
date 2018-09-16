@@ -1,4 +1,6 @@
 ```c#
+    MemcachedClientConfiguration configuration= new MemcachedClientConfiguration();
+    configuration.AddServer("127.0.0.1:11211");
     MemcachedClient client = new MemcachedClient(configuration);
 ```
 
